@@ -1,7 +1,7 @@
-export function initTask () {
-    return {
-        list: () => { },
-        create: () => { },
-        edit: () => {  },
-    }
+export function initTasks() {
+  return {
+    list: () => { },
+    create: () => { },
+    edit: () => {}
+  }
 }

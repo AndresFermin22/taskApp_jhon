@@ -1,20 +1,18 @@
-import { createHeader } from "./app-header.js";
-import { createSidebar } from "./app-sidebar.js";
+import { createHeader } from "./app-header.js"
+import { createAppSidebar } from "./app-sidebar.js"
 
-function createappLayout({ sectionTitle, navigationItems }) {
-
-    return ` <div class="app-layout">
-            ${createHeader(sectionTitle)}
-            ${createSidebar(navigationItems)}
-            <main class="app-main">Contenido main</main> 
-            </div>`;
+function createAppLayout({sectionTitle, navigationItems}) {
+    return `<div class="app-layout">
+              ${createHeader(sectionTitle)}
+              ${createAppSidebar(navigationItems)}
+              <main class="app-main"></main>
+            </div>`; 
 }
-
-function handleLayaoutClick(event, layoutElement) {
+function handleLayoutClick(event, layoutElement) {
+  
 }
-export function mountAppLayout(rootElement, opciones) {
-    rootElement.innerHTML = createappLayout(opciones);
-    const LayoutElement = document.querySelector('.app-layout');
-    LayoutElement.addEventListener('click', (event) => (handleLayaoutClick(event, LayoutElement)))
-
+export function mountAppLayout(rootElement, options) {
+  rootElement.innerHTML = createAppLayout(options);
+  const layoutElement = document.querySelector(".app-layout");
+  layoutElement.addEventListener('click', (event) => (handleLayoutClick(event, layoutElement)))
 }

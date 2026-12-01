@@ -1,13 +1,21 @@
-import { initTask } from "../../features/tasks/index.js"
-import { routers } from "../../core/router/routers.js"
+import { routers } from "./routers.js";
 
 export function startRouter() {
-  window.addEventListener('hashchange', () => {
-    const route = window.location.hash.replace(/^#\/?|\/$/g, '');
-    console.log(route);
-    
-    console.log(initTask); 
-    console.log(routers);
-    
-  });
+  const handleRoute = () => {
+    // Si el hash está vacío o es "#/", asigna "home" como ruta raíz
+    const route = window.location.hash.replace(/^#\/?/, "") || "home";
+    const renderView = routers[route];
+
+    if (renderView) {
+      renderView();
+    } else {
+      routers.home();
+    }
+  };
+
+  // Ejecuta la ruta actual apenas carga la página
+  handleRoute();
+
+  // Ejecuta cada vez que cambia el hash en la barra de direcciones
+  window.addEventListener("hashchange", handleRoute);
 }

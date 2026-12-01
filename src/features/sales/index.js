@@ -1,7 +1,7 @@
-export function initsales () {
-    return {
-        list: () => { },
-        create: () => { },
-        edit: () => {  },
-    }
+export function initSales() {
+  return {
+    list: () => { },
+    create: () => { },
+    edit: () => {}
+  }
 }
